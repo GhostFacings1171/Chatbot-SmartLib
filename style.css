@@ -1,0 +1,110 @@
+/* Additional custom styles for the Library Totem */
+
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Smooth scrolling for the chat */
+#chat-messages {
+    scroll-behavior: smooth;
+}
+
+/* Custom selection colors */
+::selection {
+    background-color: #d97706;
+    color: white;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #d97706;
+    outline-offset: 2px;
+}
+
+/* Animation for book cards loading */
+.book-card {
+    animation: slideUp 0.4s ease-out backwards;
+}
+
+.book-card:nth-child(1) { animation-delay: 0.1s; }
+.book-card:nth-child(2) { animation-delay: 0.2s; }
+.book-card:nth-child(3) { animation-delay: 0.3s; }
+.book-card:nth-child(4) { animation-delay: 0.4s; }
+.book-card:nth-child(5) { animation-delay: 0.5s; }
+.book-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments for the totem feel */
+@media (max-width: 768px) {
+    .book-card {
+        max-width: 100%;
+    }
+    
+    /* Make touch targets larger on mobile */
+    button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* Dark mode support (if needed for nighttime library use) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1c1917 0%, #292524 100%);
+    }
+}
+
+/* Print styles for the book list */
+@media print {
+    .book-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    
+    #chat-messages {
+        overflow: visible;
+    }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .message-bubble,
+    .book-card,
+    .typing-indicator span {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* Custom scrollbar for genre selection */
+#genre-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+#genre-grid::-webkit-scrollbar-track {
+    background: #f5f5f4;
+    border-radius: 3px;
+}
+
+#genre-grid::-webkit-scrollbar-thumb {
+    background: #d6d3d1;
+    border-radius: 3px;
+}
+
+#genre-grid::-webkit-scrollbar-thumb:hover {
+    background: #a8a29e;
+}
